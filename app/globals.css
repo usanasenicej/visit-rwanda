@@ -173,6 +173,19 @@
 
 html { scroll-behavior: smooth; }
 
+.rwanda-mark { display: grid; height: 2.5rem; width: 1.75rem; place-items: center; border: 1px solid #d7ad58; padding: .25rem; }
+.rwanda-mark svg { height: 100%; width: 100%; fill: #d7ad58; animation: markPulse 3s ease-in-out infinite; }
+.page-transition { animation: pageIn .8s cubic-bezier(.2,.8,.2,1) both; }
+.hero-word { animation: wordDrop 1.5s cubic-bezier(.16,1,.3,1) .2s both; transform-origin: 50% 80%; }
+.animate-kenburns { animation: heroZoom 14s ease-in-out infinite alternate; }
+@keyframes pageIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes wordDrop { from { opacity: 0; letter-spacing: .15em; transform: scale(1.35) translateY(45px); filter: blur(12px); } to { opacity: 1; letter-spacing: -.1em; transform: scale(1) translateY(0); filter: blur(0); } }
+@keyframes markPulse { 0%,100% { transform: scale(.9) rotate(-4deg); opacity: .7; } 50% { transform: scale(1.08) rotate(4deg); opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .rwanda-mark svg, .page-transition, .hero-word, .animate-kenburns { animation: none !important; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }

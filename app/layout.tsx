@@ -1,53 +1,11 @@
 import { Analytics } from '@vercel/analytics/next'
 import { DM_Serif_Display, Geist } from 'next/font/google'
 import type { Metadata, Viewport } from 'next'
+import { SiteShell } from '@/components/site-shell'
 import './globals.css'
 
 const geist = Geist({ subsets: ['latin'], variable: '--font-geist' })
 const dmSerif = DM_Serif_Display({ subsets: ['latin'], weight: '400', variable: '--font-dm-serif' })
-
-export const metadata: Metadata = {
-  title: 'Rwanda — A journey in every direction',
-  description: 'Discover Rwanda, the land of a thousand hills. Find wild landscapes, warm hearts, and unforgettable stories.',
-  generator: 'v0.app',
-  icons: {
-    icon: [
-      {
-        url: '/icon-light-32x32.png',
-        media: '(prefers-color-scheme: light)',
-      },
-      {
-        url: '/icon-dark-32x32.png',
-        media: '(prefers-color-scheme: dark)',
-      },
-      {
-        url: '/icon.svg',
-        type: 'image/svg+xml',
-      },
-    ],
-    apple: '/apple-icon.png',
-  },
-}
-
-export const viewport: Viewport = {
-  colorScheme: 'light dark',
-  themeColor: [
-    { media: '(prefers-color-scheme: light)', color: 'white' },
-    { media: '(prefers-color-scheme: dark)', color: 'black' },
-  ],
-}
-
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode
-}>) {
-  return (
-    <html lang="en" className={`${geist.variable} ${dmSerif.variable} bg-[#0d211c]`}>
-      <body className="font-sans antialiased">
-        {children}
-        {process.env.NODE_ENV === 'production' && <Analytics />}
-      </body>
-    </html>
-  )
-}
+export const metadata: Metadata = { title: 'Rwanda — A journey in every direction', description: 'Discover Rwanda through its landscapes, history, people, aviation, economy, and roads.' }
+export const viewport: Viewport = { colorScheme: 'dark', themeColor: '#0b211b' }
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) { return <html lang="en" className={`${geist.variable} ${dmSerif.variable} bg-[#0b211b]`}><body className="font-sans antialiased"><SiteShell>{children}</SiteShell>{process.env.NODE_ENV === 'production' && <Analytics />}</body></html> }
