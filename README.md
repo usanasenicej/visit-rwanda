@@ -1,4 +1,8 @@
-# visit-rwanda-ur
+# Visit Rwanda
+
+An immersive Rwanda travel and culture experience built with Next.js, featuring cinematic landscapes, destination stories, history, Rwanda Air, economy, and transport content.
+
+**Developer:** USANASE Nice Josiane
 
 This is a [Next.js](https://nextjs.org) project bootstrapped with [v0](https://v0.app).
 
